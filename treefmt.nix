@@ -1,11 +1,31 @@
-{
-  # Used to find the project root
-  projectRootFile = "flake.lock";
-
-  programs.nixfmt.enable = true;
-  programs.rustfmt = {
-    enable = true;
-    edition = "2024";
+{ pkgs }:
+pkgs.treefmt.withConfig {
+  runtimeInputs = [
+    pkgs.actionlint
+    pkgs.nixfmt-rs
+    pkgs.rustfmt
+  ];
+  settings.formatter = {
+    actionlint = {
+      command = "actionlint";
+      includes = [
+        ".github/workflows/*.yml"
+        ".github/workflows/*.yaml"
+      ];
+    };
+    nixfmt = {
+      command = "nixfmt";
+      includes = [ "*.nix" ];
+    };
+    rustfmt = {
+      command = "rustfmt";
+      options = [
+        "--config"
+        "skip_children=true"
+        "--edition"
+        "2024"
+      ];
+      includes = [ "*.rs" ];
+    };
   };
-  programs.actionlint.enable = true;
 }

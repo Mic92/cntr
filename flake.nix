@@ -4,9 +4,6 @@
   inputs = {
     nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?shallow=1&ref=nixpkgs-unstable";
 
-    treefmt-nix.url = "github:numtide/treefmt-nix";
-    treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
-
     fenix.url = "github:nix-community/fenix";
     fenix.inputs.nixpkgs.follows = "nixpkgs";
   };
@@ -15,7 +12,6 @@
     {
       self,
       nixpkgs,
-      treefmt-nix,
       fenix,
       ...
     }:
@@ -28,7 +24,7 @@
         "aarch64-darwin"
       ];
       forAllSystems = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
-      treefmtEval = forAllSystems (pkgs: treefmt-nix.lib.evalModule pkgs ./treefmt.nix);
+      treefmt = forAllSystems (pkgs: import ./treefmt.nix { inherit pkgs; });
     in
     {
       packages = forAllSystems (
@@ -42,9 +38,7 @@
         }
       );
 
-      formatter = forAllSystems (
-        pkgs: treefmtEval.${pkgs.stdenv.hostPlatform.system}.config.build.wrapper
-      );
+      formatter = treefmt;
 
       devShells = forAllSystems (pkgs: {
         default = pkgs.callPackage ./devshell.nix { inherit fenix; };
@@ -54,7 +48,7 @@
         pkgs:
         pkgs.callPackages ./checks.nix {
           packages = self.packages.${pkgs.stdenv.hostPlatform.system};
-          formatting = treefmtEval.${pkgs.stdenv.hostPlatform.system}.config.build.check self;
+          formatting = treefmt.${pkgs.stdenv.hostPlatform.system}.check self;
         }
       );
     };
