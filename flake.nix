@@ -29,7 +29,7 @@
     {
       packages = forAllSystems (
         pkgs:
-        lib.optionalAttrs (!pkgs.stdenv.isDarwin) rec {
+        lib.optionalAttrs (!pkgs.stdenv.hostPlatform.isDarwin) rec {
           cntr = pkgs.callPackage ./default.nix {
             inherit self;
             inherit (pkgs) pkgsStatic;

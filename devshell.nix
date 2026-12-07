@@ -2,7 +2,7 @@
   pkgs,
   fenix ? null,
 }:
-if pkgs.stdenv.isDarwin then
+if pkgs.stdenv.hostPlatform.isDarwin then
   let
     crossPkgs = pkgs.pkgsCross.musl64;
     crossToolchain = crossPkgs.stdenv.cc;
