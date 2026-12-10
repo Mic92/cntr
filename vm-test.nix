@@ -99,9 +99,6 @@ in
         };
         users.groups.testuser = { };
 
-        # Enable unprivileged user namespaces for rootless containers
-        security.unprivilegedUsernsClone = true;
-
         # Configure subuid/subgid for rootless podman
         users.users.testuser.subUidRanges = [
           {
@@ -198,11 +195,11 @@ in
 
         # Configure nspawn to not boot, just run our init
         systemd.nspawn.testcontainer = {
-          execConfig = {
+          settings.Exec = {
             Boot = false;
             Parameters = initScript;
           };
-          filesConfig = {
+          settings.Files = {
             BindReadOnly = "/nix/store";
           };
         };
