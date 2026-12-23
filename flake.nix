@@ -2,7 +2,7 @@
   description = "A container debugging tool based on FUSE";
 
   inputs = {
-    nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?shallow=1&ref=nixpkgs-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
 
     fenix.url = "github:nix-community/fenix";
     fenix.inputs.nixpkgs.follows = "nixpkgs";
@@ -29,7 +29,7 @@
     {
       packages = forAllSystems (
         pkgs:
-        lib.optionalAttrs (!pkgs.stdenv.isDarwin) rec {
+        lib.optionalAttrs (!pkgs.stdenv.hostPlatform.isDarwin) rec {
           cntr = pkgs.callPackage ./default.nix {
             inherit self;
             inherit (pkgs) pkgsStatic;

@@ -7,7 +7,7 @@
 lib.optionalAttrs (!pkgs.stdenv.hostPlatform.isRiscV64) {
   inherit formatting;
 }
-// lib.optionalAttrs (!pkgs.stdenv.isDarwin) (
+// lib.optionalAttrs (!pkgs.stdenv.hostPlatform.isDarwin) (
   {
     clippy = packages.cntr.override { withClippy = true; };
     shell-completions = pkgs.callPackage ./shell-completion-test.nix {
